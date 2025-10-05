@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- Viewport: layout fluid e proporzionato anche su mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>JS Documentation — Technical Guide</title>
+
+  <!-- Stili principali (layout, tipografia, tema) -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Descrizione sintetica per SEO/anteprime -->
+  <meta name="description" content="Documentazione tecnica JavaScript con esempi, concetti chiave e best practice." />
+</head>
+
+<body>
+  <!-- Theme toggle: controllo minimale, accessibile e persistente -->
+  <span id="theme-toggle" class="theme-icon" role="button" tabindex="0" aria-label="Cambia tema"
+    title="Cambia tema">🌙</span>
+
+  <!--
+    NAVBAR LATERALE
+    Indice della documentazione: header prima dei link, voci corrispondenti alle sezioni.
+  -->
+  <nav id="navbar" aria-label="Indice della documentazione">
+    <header class="nav-header">JS Documentation</header>
+    <a class="nav-link" href="#Introduction">Introduction</a>
+    <a class="nav-link" href="#What_you_should_already_know">What you should already know</a>
+    <a class="nav-link" href="#JavaScript_and_Java">JavaScript and Java</a>
+    <a class="nav-link" href="#Hello_world">Hello world</a>
+    <a class="nav-link" href="#Variables">Variables</a>
+    <a class="nav-link" href="#Declaring_variables">Declaring variables</a>
+    <a class="nav-link" href="#Variable_scope">Variable scope</a>
+    <a class="nav-link" href="#Global_variables">Global variables</a>
+    <a class="nav-link" href="#Constants">Constants</a>
+    <a class="nav-link" href="#Data_types">Data types</a>
+    <a class="nav-link" href="#if...else_statement">if...else statement</a>
+    <a class="nav-link" href="#While_statement">while statement</a>
+    <a class="nav-link" href="#Function_declarations">Function declarations</a>
+    <a class="nav-link" href="#Reference">Reference</a>
+  </nav>
+
+  <!--
+    MAIN DOC
+    Contenuto tecnico con sezioni .main-section (minimo 5); header come primo elemento;
+    id coerenti con il testo (spazi → underscore).
+  -->
+  <main id="main-doc">
+    <!-- wrapper per centrare i contenuti nell’area centrale -->
+    <div class="main-inner">
+      <section id="Introduction" class="main-section">
+        <header>
+          <h2>Introduction</h2>
+        </header>
+        <p>JavaScript è un linguaggio dinamico, multiparadigma, eseguito nel browser e in ambienti server come Node.js.
+        </p>
+        <p>Questa guida sintetizza i fondamenti operativi necessari per essere produttivi nel quotidiano.</p>
+        <ul>
+          <li>Ecosistema maturo e multipiattaforma.</li>
+          <li>Standard ECMAScript in evoluzione continua.</li>
+          <li>Tooling moderno per sviluppo, build e test.</li>
+        </ul>
+        <pre><code>// Avvio rapido
+console.log('Hello, JavaScript');</code></pre>
+      </section>
+
+      <section id="What_you_should_already_know" class="main-section">
+        <header>
+          <h2>What you should already know</h2>
+        </header>
+        <p>Conoscenze pregresse suggerite per una lettura agevole della documentazione.</p>
+        <ul>
+          <li>Base di HTML e CSS.</li>
+          <li>Concetti di programmazione (variabili, funzioni, condizioni).</li>
+          <li>Familiarità con strumenti da riga di comando.</li>
+        </ul>
+        <p>Non sono prerequisiti assoluti, ma accelerano l’apprendimento.</p>
+        <pre><code>&lt;!-- Questa guida non sostituisce MDN --&gt;</code></pre>
+      </section>
+
+      <section id="JavaScript_and_Java" class="main-section">
+        <header>
+          <h2>JavaScript and Java</h2>
+        </header>
+        <p>Nonostante il nome simile, i due linguaggi hanno storie e modelli di esecuzione differenti.</p>
+        <p>JavaScript è tipizzato dinamicamente e adotta un modello a oggetti basato su prototipi.</p>
+        <pre><code>// JS dinamico
+let x = 1;
+x = 'test'; // valido</code></pre>
+        <p>La somiglianza sintattica non implica compatibilità diretta.</p>
+      </section>
+
+      <section id="Hello_world" class="main-section">
+        <header>
+          <h2>Hello world</h2>
+        </header>
+        <p>Il primo programma aiuta a verificare ambiente e strumenti.</p>
+        <pre><code>&lt;script&gt;
+  document.addEventListener('DOMContentLoaded', () =&gt; {
+    console.log('Hello world');
+  });
+&lt;/script&gt;</code></pre>
+        <p>Puoi eseguire lo stesso codice da console DevTools per una verifica immediata.</p>
+      </section>
+
+      <section id="Variables" class="main-section">
+        <header>
+          <h2>Variables</h2>
+        </header>
+        <p>Le variabili si dichiarano con <code>let</code> o <code>const</code>. L’uso di <code>var</code> è legacy.</p>
+        <pre><code>const PI = 3.1416;
+let counter = 0;</code></pre>
+        <p><code>const</code> non rende l’oggetto immutabile: blocca il riassegnamento del binding.</p>
+      </section>
+
+      <section id="Declaring_variables" class="main-section">
+        <header>
+          <h2>Declaring variables</h2>
+        </header>
+        <p>La dichiarazione definisce il binding nel relativo scope.</p>
+        <pre><code>// block scope
+{
+  let a = 1;
+  const b = 2;
+}</code></pre>
+        <p>L’assenza di dichiarazione implicita (strict mode) previene errori difficili da tracciare.</p>
+      </section>
+
+      <section id="Variable_scope" class="main-section">
+        <header>
+          <h2>Variable scope</h2>
+        </header>
+        <p><code>let</code> e <code>const</code> hanno scope di blocco; <code>var</code> ha scope di funzione e
+          hoisting.</p>
+        <pre><code>function f() {
+  if (true) {
+    let x = 1;
+  }
+  // x non è definita qui
+}</code></pre>
+        <p>Preferire sempre <code>let</code>/<code>const</code> per prevedibilità.</p>
+      </section>
+
+      <section id="Global_variables" class="main-section">
+        <header>
+          <h2>Global variables</h2>
+        </header>
+        <p>Le globali complicano il reasoning e favoriscono collisioni di nome: limitarne l’uso.</p>
+        <pre><code>// Evitare pattern globali non necessari
+window.App = window.App || {};</code></pre>
+        <p>Moduli ES e closure offrono alternative strutturate.</p>
+      </section>
+
+      <section id="Constants" class="main-section">
+        <header>
+          <h2>Constants</h2>
+        </header>
+        <p><code>const</code> definisce un binding non riassegnabile.</p>
+        <pre><code>const config = { debug: false };
+config.debug = true; // ok (mutazione)
+config = {};         // errore (riassegnazione)</code></pre>
+        <p>Per oggetti realmente immutabili valutare <code>Object.freeze</code> o librerie dedicate.</p>
+      </section>
+
+      <section id="Data_types" class="main-section">
+        <header>
+          <h2>Data types</h2>
+        </header>
+        <p>Tipi primitivi: number, string, boolean, null, undefined, symbol, bigint.</p>
+        <ul>
+          <li>Gli oggetti sono collezioni dinamiche di proprietà.</li>
+          <li>Gli array sono oggetti specializzati con metodi funzionali.</li>
+          <li>Le funzioni sono oggetti di prima classe.</li>
+        </ul>
+        <pre><code>typeof 1n;       // 'bigint'
+typeof Symbol(); // 'symbol'</code></pre>
+      </section>
+
+      <section id="if...else_statement" class="main-section">
+        <header>
+          <h2>if...else statement</h2>
+        </header>
+        <p>Struttura di controllo condizionale per eseguire rami diversi in base a un’espressione booleana.</p>
+        <pre><code>if (value &gt; 0) {
+  // ...
+} else if (value === 0) {
+  // ...
+} else {
+  // ...
+}</code></pre>
+        <p>Per condizioni semplici considera l’operatore ternario.</p>
+      </section>
+
+      <section id="While_statement" class="main-section">
+        <header>
+          <h2>while statement</h2>
+        </header>
+        <p>Esegue un blocco finché la condizione rimane vera.</p>
+        <pre><code>let i = 0;
+while (i &lt; 3) {
+  i++;
+}</code></pre>
+        <p>Garantire sempre condizioni di uscita per evitare loop infiniti.</p>
+      </section>
+
+      <section id="Function_declarations" class="main-section">
+        <header>
+          <h2>Function declarations</h2>
+        </header>
+        <p>Le dichiarazioni sono hoistate; le espressioni e le arrow function no (nel binding).</p>
+        <pre><code>function sum(a, b) { return a + b; }
+const mul = (a, b) =&gt; a * b;</code></pre>
+        <p>Usare nomi descrittivi e firma coerente con il dominio.</p>
+      </section>
+
+      <section id="Reference" class="main-section">
+        <header>
+          <h2>Reference</h2>
+        </header>
+        <p>Per approfondire concetti e API utilizzare sempre fonti primarie e aggiornate.</p>
+        <ul>
+          <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+          <li><a href="https://tc39.es/" target="_blank" rel="noopener noreferrer">TC39</a></li>
+          <li><a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js</a></li>
+        </ul>
+        <pre><code>// Esempio link rapido
+window.open('https://developer.mozilla.org/');</code></pre>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      body.dataset.theme = savedTheme;
+      themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      body.dataset.theme = prefersDark ? 'dark' : 'light';
+      themeToggle.textContent = prefersDark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const isDark = body.dataset.theme === 'dark';
+      body.dataset.theme = isDark ? 'light' : 'dark';
+      localStorage.setItem('theme', body.dataset.theme);
+      themeToggle.textContent = isDark ? '🌙' : '☀️';
+    }
+
+    themeToggle.addEventListener('click', toggleTheme);
+    themeToggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') toggleTheme();
+    });
+
+    // Evidenziazione link attivo in base alla sezione visibile
+    const sections = [...document.querySelectorAll('.main-section')];
+    const links = [...document.querySelectorAll('#navbar .nav-link')];
+
+    function setActiveLink(id) {
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActiveLink(entry.target.id);
+      });
+    }, {   rootMargin: '0px 0px -95% 0px', threshold: 0 });
+
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+
+</html>
